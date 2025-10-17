@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>KLH Lost & Found Access</title>
+    <link rel="stylesheet" href="styles.css"> 
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
+    <style>
+        /* Specific styling for the central selection page */
+        body { 
+            background-color: #5d00a8; /* KLH Purple Background */
+            display: flex; 
+            justify-content: center; 
+            align-items: center; 
+            min-height: 100vh; 
+            margin: 0; 
+        }
+        .selection-container {
+            background-color: #fff; 
+            padding: 50px; 
+            border-radius: 12px; 
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.3); 
+            width: 80%;
+            max-width: 700px;
+            text-align: center; 
+        }
+        .selection-container h1 {
+            color: #5d00a8;
+            margin-bottom: 30px;
+            font-size: 2.2em;
+            border-bottom: 3px solid #eee;
+            padding-bottom: 15px;
+        }
+        .access-buttons {
+            display: flex;
+            gap: 40px;
+            justify-content: center;
+        }
+        .access-buttons a {
+            text-decoration: none;
+            color: white;
+            padding: 30px 20px;
+            border-radius: 10px;
+            width: 250px;
+            font-size: 1.2em;
+            font-weight: bold;
+            transition: transform 0.3s, box-shadow 0.3s;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+        .access-buttons a:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+        }
+        .access-buttons i {
+            font-size: 3em;
+            margin-bottom: 15px;
+        }
+
+        #student-btn {
+            background-color: #004d99; /* KLH Blue */
+        }
+        #admin-btn {
+            background-color: #5d00a8; /* KLH Purple */
+        }
+    </style>
+</head>
+<body>
+    <div class="selection-container">
+        <h1>Welcome to KLH Lost & Found</h1>
+        <p>Please select your access type to continue.</p>
+        <div class="access-buttons">
+            <a href="student_login.html" id="student-btn">
+                <i class="fas fa-graduation-cap"></i>
+                Student Access
+            </a>
+            <a href="admin_login.html" id="admin-btn">
+                <i class="fas fa-user-shield"></i>
+                Admin Access
+            </a>
+        </div>
+    </div>
+</body>
+</html>

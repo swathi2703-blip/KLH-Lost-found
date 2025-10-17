@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard | KLH Lost & Found</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
+    <style>
+        /* Specific CSS to manage content visibility */
+        .content-section {
+            display: none; /* Hide all content sections by default */
+            padding: 20px 0;
+            border-top: 1px solid #eee;
+            margin-top: 20px;
+        }
+
+        .content-section.active {
+            display: block; /* Show only the active section */
+        }
+
+        /* Specific styles for the overview cards */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+            margin-bottom: 40px;
+        }
+        .stat-card {
+            background: #fff;
+            padding: 25px;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+            text-align: center;
+        }
+        .stat-card .number {
+            font-size: 2.5em;
+            font-weight: bold;
+            margin-bottom: 5px;
+        }
+    </style>
+</head>
+<body id="admin-page">
+    
+    <div class="sidebar">
+        <div class="top-header">
+            <h2 style="font-size: 1.2em;">Admin Panel</h2>
+        </div>
+        <nav>
+            <a href="#" class="nav-link active" data-target="dashboard"><i class="fas fa-chart-line"></i> Dashboard</a>
+            <a href="#" class="nav-link" data-target="found-management"><i class="fas fa-box-open"></i> Manage Found Items</a>
+            <a href="#" class="nav-link" data-target="lost-reports"><i class="fas fa-times-circle"></i> Manage Lost Reports</a>
+            <a href="#" class="nav-link" data-target="user-activity"><i class="fas fa-users"></i> User Activity</a>
+            <a href="admin_login.html" onclick="alert('Admin logged out.'); return true;"><i class="fas fa-sign-out-alt"></i> Logout</a>
+        </nav>
+    </div>
+
+    <div class="main-content">
+        <div class="top-header" style="background-color: #5d00a8;">
+            <h2 style="font-size: 1.2em;">KLH L&F Administration</h2>
+            <div class="user-info">Logged in as: **ADMINKLH** | <span style="color:#ffc107;">Administrator</span></div>
+        </div>
+
+        <section id="dashboard" class="content-section active">
+            <h1><i class="fas fa-tachometer-alt"></i> Dashboard Overview</h1>
+            
+            <h2>Current Status</h2>
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="number" style="color: #28a745;">12</div>
+                    <p>Items Ready for Claim</p>
+                </div>
+                <div class="stat-card">
+                    <div class="number" style="color: #dc3545;">35</div>
+                    <p>Unresolved Lost Reports</p>
+                </div>
+                <div class="stat-card">
+                    <div class="number" style="color: #007bff;">3</div>
+                    <p>Pending Contact Requests</p>
+                </div>
+            </div>
+
+            <h2>Recent Activity Log</h2>
+            <div style="background: #f8f8f8; padding: 15px; border-radius: 4px;">
+                <p>[12:15 PM] Item #0056 (Wallet) was marked as **Claimed**.</p>
+                <p>[10:45 AM] New Lost Report submitted by 2200XXXX@kh.edu.in.</p>
+                <p>[09:30 AM] Item #0057 (USB Drive) was handed off to **Reception Office**.</p>
+            </div>
+        </section>
+
+        <section id="found-management" class="content-section">
+            <h1><i class="fas fa-box-open"></i> Manage Found Items</h1>
+            <p>Review and process all items handed over by students/staff.</p>
+
+            <input type="text" placeholder="Search by Item Name, ID, or Hand-off Location..." style="width: 100%; margin-bottom: 20px;">
+
+            <div class="item-card" style="align-items: center;">
+                <img src="https://via.placeholder.com/100/28a745/ffffff?text=LAPTOP" alt="Found Laptop">
+                <div class="item-details" style="flex-grow: 1;">
+                    <h3>Laptop (HP Pavilion)</h3>
+                    <p>Found by: **2200XXXX@kh.edu.in**</p>
+                    <p class="location">Handed off to: **Safari Security Gate**</p>
+                    <p>Status: **Unclaimed** | ID: #0058</p>
+                </div>
+                <div style="min-width: 250px; text-align: right;">
+                    <button class="form-action-btn" style="background-color: #007bff; margin-bottom: 5px;"><i class="fas fa-check"></i> Mark as Claimed</button>
+                    <button class="form-action-btn" style="background-color: #f0ad4e;"><i class="fas fa-phone"></i> Contact Finder</button>
+                </div>
+            </div>
+            </section>
+
+        <section id="lost-reports" class="content-section">
+            <h1><i class="fas fa-times-circle"></i> Manage Lost Reports</h1>
+            <p>Review lost item reports and check for matches.</p>
+            
+            <input type="text" placeholder="Search by Item Type, Student ID, or Location Lost..." style="width: 100%; margin-bottom: 20px;">
+
+            <div class="item-card">
+                <div class="item-details" style="flex-grow: 1;">
+                    <h3>ID Card - 2100YYYY</h3>
+                    <p>Reported by: **2100YYYY@kh.edu.in**</p>
+                    <p class="location">Lost Location: **Block B Seminar Hall**</p>
+                    <p>Description: Red lanyard, photo clear. Reported on: 17/10/2025.</p>
+                </div>
+                <div style="min-width: 250px; text-align: right;">
+                    <button class="form-action-btn" style="background-color: #28a745; margin-bottom: 5px;"><i class="fas fa-link"></i> Match Found Item</button>
+                    <button class="form-action-btn" style="background-color: #17a2b8;"><i class="fas fa-trash-alt"></i> Archive</button>
+                </div>
+            </div>
+            </section>
+
+        <section id="user-activity" class="content-section">
+            <h1><i class="fas fa-users"></i> User Activity Log</h1>
+            <p>Audit trail of student and admin actions.</p>
+            
+            <table style="width: 100%; border-collapse: collapse; background: #fff;">
+                <thead>
+                    <tr style="background-color: #f0f0f0;">
+                        <th style="padding: 10px; border: 1px solid #ddd; text-align: left;">Time</th>
+                        <th style="padding: 10px; border: 1px solid #ddd; text-align: left;">User ID</th>
+                        <th style="padding: 10px; border: 1px solid #ddd; text-align: left;">Action</th>
+                        <th style="padding: 10px; border: 1px solid #ddd; text-align: left;">Details</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td style="padding: 10px; border: 1px solid #ddd;">12:20 PM</td>
+                        <td style="padding: 10px; border: 1px solid #ddd;">ADMINKLH</td>
+                        <td style="padding: 10px; border: 1px solid #ddd;">Viewed Panel</td>
+                        <td style="padding: 10px; border: 1px solid #ddd;">Accessed Manage Found Items</td>
+                    </tr>
+                    <tr>
+                        <td style="padding: 10px; border: 1px solid #ddd;">11:55 AM</td>
+                        <td style="padding: 10px; border: 1px solid #ddd;">23005678</td>
+                        <td style="padding: 10px; border: 1px solid #ddd;">Reported Found</td>
+                        <td style="padding: 10px; border: 1px solid #ddd;">Item: Backpack (#0059)</td>
+                    </tr>
+                </tbody>
+            </table>
+        </section>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const navLinks = document.querySelectorAll('.nav-link');
+            const contentSections = document.querySelectorAll('.content-section');
+
+            function showSection(targetId) {
+                // Hide all sections
+                contentSections.forEach(section => {
+                    section.classList.remove('active');
+                });
+
+                // Remove active state from all links
+                navLinks.forEach(link => {
+                    link.classList.remove('active');
+                    link.removeAttribute('aria-current');
+                });
+
+                // Show the target section
+                const targetSection = document.getElementById(targetId);
+                if (targetSection) {
+                    targetSection.classList.add('active');
+                }
+            }
+
+            // Event listener for sidebar clicks
+            navLinks.forEach(link => {
+                link.addEventListener('click', function(event) {
+                    event.preventDefault();
+                    const targetId = this.getAttribute('data-target');
+                    showSection(targetId);
+
+                    // Set active state on clicked link
+                    this.classList.add('active');
+                    this.setAttribute('aria-current', 'page');
+                });
+            });
+
+            // Ensure the dashboard is shown on initial load (already set with 'active' class in HTML)
+            // If the URL has a hash (e.g., #found-management), navigate to that section
+            if (window.location.hash) {
+                const targetId = window.location.hash.substring(1);
+                const initialLink = document.querySelector(`.nav-link[data-target="${targetId}"]`);
+                if (initialLink) {
+                    initialLink.click();
+                }
+            }
+        });
+    </script>
+</body>
+</html>

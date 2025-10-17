@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Login | KLH Lost & Found</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
+    <style>
+        /* Reusing the general login-container styling from styles.css */
+        body { 
+            background-color: #f0f2f5; 
+            display: flex; 
+            justify-content: center; 
+            align-items: center; 
+            min-height: 100vh; 
+        }
+        .login-container {
+            background-color: #fff; 
+            padding: 40px; 
+            border-radius: 12px; 
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1); 
+            width: 380px; 
+            text-align: center; 
+        }
+        .login-container h2 {
+            color: #004d99; 
+            margin-bottom: 25px;
+        }
+        .login-container label { text-align: left; display: block; margin-top: 10px; font-weight: bold; }
+        .login-container button {
+            background-color: #004d99;
+            color: white;
+            width: 100%;
+            margin-top: 15px;
+        }
+    </style>
+</head>
+<body>
+    <div class="login-container">
+        <h2><i class="fas fa-graduation-cap"></i> Student Login / Sign Up</h2>
+        <p>Use your official **@klh.edu.in** email.</p>
+        <form id="student-login-form">
+            <label for="student-email">KLH Email ID</label>
+            <input type="email" id="student-email" placeholder="student@klh.edu.in" required>
+            <button type="submit"><i class="fas fa-sign-in-alt"></i> Login / Access Portal</button>
+            <p id="error-message"></p>
+        </form>
+        <p style="margin-top: 20px;"><a href="index.html">← Change Access Type</a></p>
+    </div>
+
+    <script>
+        document.getElementById('student-login-form').addEventListener('submit', function(event) {
+            event.preventDefault();
+            const emailInput = document.getElementById('student-email').value.trim();
+            const errorMessage = document.getElementById('error-message');
+            const khEmailRegex = /^[a-zA-Z0-9._%+-]+@kh\.edu\.in$/;
+
+            if (khEmailRegex.test(emailInput)) {
+                // MOCKUP SUCCESS: Redirect to the student's main page
+                errorMessage.textContent = '';
+                window.location.href = 'lost.html'; 
+            } else {
+                errorMessage.textContent = '⛔ Login Restricted: Only emails ending with @klh.edu.in are allowed.';
+            }
+        });
+    </script>
+</body>
+</html>

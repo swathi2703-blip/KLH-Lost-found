@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lost Items | KLH Lost & Found</title>
+    <link rel="stylesheet" href="styles.css"> 
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
+</head>
+<body id="lost-page">
+    
+    <div class="sidebar">
+        <div class="top-header" style="background-color: #5d00a8;">
+            <h2 style="font-size: 1.2em;">KLH L&F</h2>
+        </div>
+        <nav>
+            <a href="#" aria-current="page"><i class="fas fa-question-circle"></i> Lost Something?</a>
+            <a href="found.html"><i class="fas fa-search-dollar"></i> Found Something?</a>
+            <a href="index.html" onclick="alert('Logged out.')"><i class="fas fa-sign-out-alt"></i> Logout</a>
+        </nav>
+    </div>
+
+    <div class="main-content">
+        <div class="top-header" style="background-color: #004d99; border-radius: 8px;">
+            <h2 style="font-size: 1.2em;">KLH Lost & Found System</h2>
+            <div class="user-info">Welcome, **Student Name** | <span style="color:#ffc107;">Student</span></div>
+        </div>
+
+        <h1>Report a Lost Item 🙁</h1>
+
+        <div class="item-form">
+            <form id="lost-form">
+                <h3><i class="fas fa-pencil-alt"></i> Upload a Lost Report</h3>
+                
+                <label for="lost-item-name">Item Name</label>
+                <input type="text" id="lost-item-name" placeholder="E.g., Laptop, ID Card, Hostel Key" required>
+
+                <label for="lost-description">Detailed Description</label>
+                <textarea id="lost-description" rows="3" placeholder="Color, brand, unique features, estimated time lost..." required></textarea>
+                
+                <label for="lost-image">Upload Photo(s)</label>
+                <input type="file" id="lost-image" accept="image/*" multiple> 
+                
+                <button type="submit" class="form-action-btn" style="background-color: #dc3545;">
+                    <i class="fas fa-upload"></i> Submit Lost Report
+                </button>
+            </form>
+        </div>
+
+        <h2><i class="fas fa-check-circle"></i> Recently Found Items (Check for a Match!)</h2>
+        <div class="item-list">
+            <div class="item-card">
+                <img src="https://via.placeholder.com/100/28a745/ffffff?text=WALLET" alt="Found Wallet">
+                <div class="item-details">
+                    <h3>FOUND: Brown Leather Wallet</h3>
+                    <p class="location">Found Location: **Main Auditorium Lobby**</p>
+                    <p>Description: Contains a student ID and a few loose coins.</p>
+                    
+                    <div class="claim-info">
+                        <h4><i class="fas fa-map-pin"></i> Where to Claim It:</h4>
+                        <p>This item was handed over to the **Reception Office**.</p>
+                    </div>
+                </div>
+            </div>
+            </div>
+    </div>
+
+    <script src="script.js" defer></script>
+</body>
+</html>

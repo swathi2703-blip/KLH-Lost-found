@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Found Items | KLH Lost & Found</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
+</head>
+<body id="found-page">
+    
+    <div class="sidebar">
+        <div class="top-header" style="background-color: #5d00a8;">
+            <h2 style="font-size: 1.2em;">KLH L&F</h2>
+        </div>
+        <nav>
+            <a href="lost.html"><i class="fas fa-question-circle"></i> Lost Something?</a>
+            <a href="#" aria-current="page"><i class="fas fa-search-dollar"></i> Found Something?</a>
+            <a href="index.html" onclick="alert('Logged out.')"><i class="fas fa-sign-out-alt"></i> Logout</a>
+        </nav>
+    </div>
+
+    <div class="main-content">
+        <div class="top-header" style="background-color: #004d99; border-radius: 8px;">
+            <h2 style="font-size: 1.2em;">KLH Lost & Found System</h2>
+            <div class="user-info">Welcome, **Student Name** | <span style="color:#ffc107;">Student</span></div>
+        </div>
+
+        <h1>Report a Found Item! 🥳</h1>
+
+        <div class="item-form">
+            <form id="found-form">
+                <h3><i class="fas fa-bullhorn"></i> Tell Us What You Found</h3>
+                
+                <label for="found-item-name">Item Name</label>
+                <input type="text" id="found-item-name" placeholder="E.g., Spectacles, USB Drive" required>
+
+                <label for="found-location">Exact Place Found in College</label>
+                <input type="text" id="found-location" placeholder="E.g., Ground near Canteen, Classroom B204" required>
+
+                <label for="found-description">Detailed Description</label>
+                <textarea id="found-description" rows="3" placeholder="Color, unique logos, contents, time found..." required></textarea>
+                
+                <label for="handoff-location"><i class="fas fa-handshake"></i> Where did you leave the item? (Crucial for the owner!)</label>
+                <select id="handoff-location" required>
+                    <option value="">-- Select Hand-off Location --</option>
+                    <option value="Reception Office">Reception Office</option>
+                    <option value="Safari Security Gate">Safari Security Gate</option>
+                    <option value="Block C Admin Desk">Block C Admin Desk</option>
+                    <option value="Other/Contact Me Directly">Other/Contact Me Directly</option>
+                </select>
+
+                <label for="found-image">Upload Photo of the Item:</label>
+                <input type="file" id="found-image" accept="image/*" required>
+                
+                <button type="submit" class="form-action-btn" style="background-color: #28a745;">
+                    <i class="fas fa-plus-circle"></i> Submit Found Report
+                </button>
+            </form>
+        </div>
+
+        <h2><i class="fas fa-map-marked-alt"></i> Found Items & Claim Details</h2>
+        <div class="item-list">
+            <div class="item-card">
+                <img src="https://via.placeholder.com/100/004d99/ffffff?text=KEYS" alt="Found Keys">
+                <div class="item-details">
+                    <h3>FOUND: Bunch of Keys</h3>
+                    <p class="location">Found Location: **Cricket Field Bench**</p>
+                    <p>Description: Three keys, one has a blue lanyard with a KLH logo.</p>
+                    
+                    <div class="claim-info">
+                        <h4><i class="fas fa-user-check"></i> To Claim This Item:</h4>
+                        <p>The finder **handed this item to the:** **Safari Security Gate**.</p>
+                        <p>Contact the finder's Telegram: <a href="https://t.me/telegram_finder_id" target="_blank" class="contact-btn telegram" style="background-color: #0088cc;"><i class="fab fa-telegram-plane"></i> @FinderID123</a></p>
+                    </div>
+                </div>
+            </div>
+            </div>
+    </div>
+
+    <script src="script.js" defer></script>
+</body>
+</html>

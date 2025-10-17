@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Login | KLH Lost & Found</title>
+    <link rel="stylesheet" href="styles.css"> 
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
+    <style>
+        /* Reusing the general login-container styling from styles.css */
+        body { 
+            background-color: #f0f2f5; 
+            display: flex; 
+            justify-content: center; 
+            align-items: center; 
+            min-height: 100vh; 
+        }
+        .login-container {
+            background-color: #fff; 
+            padding: 40px; 
+            border-radius: 12px; 
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1); 
+            width: 380px; 
+            text-align: center; 
+        }
+        .login-container h2 {
+            color: #5d00a8; 
+            margin-bottom: 25px;
+        }
+        .login-container label { text-align: left; display: block; margin-top: 10px; font-weight: bold; }
+        .login-container button {
+            background-color: #5d00a8;
+            color: white;
+            width: 100%;
+            margin-top: 15px;
+        }
+    </style>
+</head>
+<body>
+    <div class="login-container">
+        <h2><i class="fas fa-user-shield"></i> Admin Portal Login</h2>
+        <p>Use your **University ID** and Password.</p>
+        <form id="admin-login-form">
+            <label for="admin-id">University ID</label>
+            <input type="text" id="admin-id" placeholder="E.g., 21001234" required>
+            
+            <label for="admin-password">Password</label>
+            <input type="password" id="admin-password" placeholder="********" required>
+            
+            <button type="submit"><i class="fas fa-lock"></i> Secure Admin Login</button>
+            <p id="error-message"></p>
+        </form>
+        <p style="margin-top: 20px;"><a href="index.html">← Change Access Type</a></p>
+    </div>
+
+    <script>
+        document.getElementById('admin-login-form').addEventListener('submit', function(event) {
+            event.preventDefault();
+            const adminId = document.getElementById('admin-id').value.trim();
+            const password = document.getElementById('admin-password').value;
+            const errorMessage = document.getElementById('error-message');
+
+            // --- MOCKUP VALIDATION --
+            const validAdminId = "ADMINKLH"; 
+            const validPassword = "securePassword123";
+
+            if (adminId === validAdminId && password === validPassword) {
+                // Successful login simulation
+                errorMessage.textContent = '';
+                window.location.href = 'admin_panel.html'; 
+            } else {
+                errorMessage.textContent = '❌ Invalid University ID or Password.';
+            }
+        });
+    </script>
+</body>
+</html>
